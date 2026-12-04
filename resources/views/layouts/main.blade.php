@@ -10,9 +10,13 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-base-100 font-sans text-base-content antialiased">
-        @include('layouts.navigation')
+        @include('partials.nav')
 
         <main class="container mx-auto max-w-7xl px-4 py-8">
+            @if (session('status'))
+                <div class="alert alert-success mb-6" role="status">{{ session('status') }}</div>
+            @endif
+
             @yield('content')
         </main>
     </body>

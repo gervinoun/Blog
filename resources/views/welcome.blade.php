@@ -11,4 +11,13 @@
             </div>
         </div>
     </section>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @forelse ($posts as $post)
+            @include('partials.post-card')
+        @empty
+            <p>Postitusi veel pole.</p>
+        @endforelse
+    </div>
+
+    <div class="mt-6">{{ $posts->links() }}</div>
 @endsection
