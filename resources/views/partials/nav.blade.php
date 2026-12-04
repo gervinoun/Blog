@@ -6,11 +6,7 @@
 
         <div class="navbar-center hidden lg:flex">
             <ul class="menu menu-horizontal px-1">
-                <li><a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>{{ __('Home') }}</a></li>
-                <li><a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])>{{ __('Dashboard') }}</a></li>
-                @auth
-                    <li><a href="{{ route('profile.edit') }}" @class(['active' => request()->routeIs('profile.*')])>{{ __('Profile') }}</a></li>
-                @endauth
+                @include('partials.nav-links')
             </ul>
         </div>
 
@@ -21,14 +17,14 @@
 
             @guest
                 <div class="hidden items-center gap-2 lg:flex">
-                    <a href="{{ route('login') }}" class="btn btn-ghost">{{ __('Login') }}</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary">{{ __('Register') }}</a>
+                    <a href="{{ route('login') }}" class="btn btn-ghost">Logi sisse</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary">Registreeru</a>
                 </div>
             @else
                 <span class="hidden text-sm lg:inline">{{ Auth::user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}" class="hidden lg:block">
                     @csrf
-                    <button type="submit" class="btn btn-ghost">{{ __('Logout') }}</button>
+                    <button type="submit" class="btn btn-ghost">Logi välja</button>
                 </form>
             @endguest
 
@@ -42,17 +38,15 @@
                     <li class="px-2 py-1">
                         @include('layouts.theme-selector', ['selectClass' => 'select select-bordered select-sm w-full'])
                     </li>
-                    <li><a href="{{ route('home') }}">{{ __('Home') }}</a></li>
-                    <li><a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a></li>
+                    @include('partials.nav-links')
                     @guest
-                        <li><a href="{{ route('login') }}">{{ __('Login') }}</a></li>
-                        <li><a href="{{ route('register') }}">{{ __('Register') }}</a></li>
+                        <li><a href="{{ route('login') }}">Logi sisse</a></li>
+                        <li><a href="{{ route('register') }}">Registreeru</a></li>
                     @else
-                        <li><a href="{{ route('profile.edit') }}">{{ __('Profile') }}</a></li>
                         <li>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <button type="submit">{{ __('Logout') }}</button>
+                                <button type="submit">Logi välja</button>
                             </form>
                         </li>
                     @endguest
