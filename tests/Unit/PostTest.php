@@ -18,7 +18,8 @@ class PostTest extends TestCase
             'is_admin' => true,
         ]);
 
-        $this->assertSame(['user_id', 'title', 'body'], $post->getFillable());
+        $this->assertSame(['title', 'body'], $post->getFillable());
+        $this->assertArrayNotHasKey('user_id', $post->getAttributes());
         $this->assertArrayNotHasKey('is_admin', $post->getAttributes());
     }
 }
